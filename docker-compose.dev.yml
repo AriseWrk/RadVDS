@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  auth-ui-dev:
+    build:
+      context: ./frontend/auth-ui
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./frontend/auth-ui:/app:cached
+      - /app/node_modules
+    stdin_open: true
+    tty: true
+    command: ["npm", "run", "dev"]

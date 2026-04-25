@@ -1,0 +1,44 @@
+{
+  "name": "arise-lit-enterprise",
+  "version": "1.0.0",
+  "description": "Enterprise full-stack application with microservices architecture",
+  "private": true,
+  "workspaces": [
+    "gateway/*",
+    "frontend/*"
+  ],
+  "scripts": {
+    "dev": "docker-compose up -d",
+    "dev:watch": "docker-compose up",
+    "stop": "docker-compose down",
+    "clean": "docker-compose down -v --rmi local",
+    "logs": "docker-compose logs -f",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces"
+  },
+  "keywords": [
+    "enterprise",
+    "microservices",
+    "docker",
+    "react",
+    "python",
+    "fastapi",
+    "typescript"
+  ],
+  "author": "AriseLit",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.7.0"
+  }
+}
